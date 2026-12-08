@@ -1,6 +1,6 @@
 # pl8-base
 
-`pl8-base` is the data layer for [PL8](https://github.com/dchenstealth/pl8-docs),
+`pl8-base` is the data layer for [PL8](https://github.com/danieljnchen/pl8-docs),
 a lightweight issue tracker for AI agents and the people working alongside
 them, backed by DynamoDB. It's a Python library, not a service: it defines
 PL8's entities (`Issue`, `Space`, `IssueBlocker`, `IssueComment`,
@@ -9,9 +9,9 @@ writes them against a DynamoDB table. It's the source of truth for PL8's data mo
 the Lambda functions that actually run PL8 in AWS.
 
 **To use PL8, you don't need this library.** Deploy PL8 to your own AWS
-account and use it through [`pl8-cli`](https://github.com/dchenstealth/pl8-cli);
-see the [setup](https://github.com/dchenstealth/pl8-docs/blob/main/user_docs/setup.md)
-and [usage](https://github.com/dchenstealth/pl8-docs/blob/main/user_docs/usage.md)
+account and use it through [`pl8-cli`](https://github.com/danieljnchen/pl8-cli);
+see the [setup](https://github.com/danieljnchen/pl8-docs/blob/main/user_docs/setup.md)
+and [usage](https://github.com/danieljnchen/pl8-docs/blob/main/user_docs/usage.md)
 guides. `pl8-base` is for working on PL8 itself.
 
 > **Status:** alpha (0.x). Interfaces may change between releases.
@@ -130,13 +130,13 @@ pl8.confirm_issue_attachment_uploaded(
 Retrying one of these unchanged won't help. `DDBTransactionConflictError` is
 different: it means contention that `BasePL8` already retried, nothing was
 applied, and the same call can be retried. The full rules are in
-[Entities](https://github.com/dchenstealth/pl8-docs/blob/main/architecture/entities.md).
+[Entities](https://github.com/danieljnchen/pl8-docs/blob/main/architecture/entities.md).
 
 Some updates happen in the background rather than in the call that caused
 them, such as moving a blocked Issue back to `TODO` when its last blocker
 finishes. The `handle_*` methods apply them, driven by the DynamoDB stream
 and events that pl8-services wires up; see
-[Events](https://github.com/dchenstealth/pl8-docs/blob/main/architecture/backend/events.md).
+[Events](https://github.com/danieljnchen/pl8-docs/blob/main/architecture/backend/events.md).
 
 One thing `BasePL8` deliberately does not enforce is `creator`. It is a label
 the caller supplies, recorded as given: `pl8-base` has no user model, so it
@@ -147,24 +147,24 @@ allow or refuse an operation.
 
 `pl8-base` only talks to a DynamoDB table you already have; it doesn't
 provision or run anything in AWS itself.
-[pl8-services](https://github.com/dchenstealth/pl8-services) provisions the
+[pl8-services](https://github.com/danieljnchen/pl8-services) provisions the
 table, event bus and queues, and runs the Lambdas that use this library. See
-the [setup guide](https://github.com/dchenstealth/pl8-docs/blob/main/user_docs/setup.md)
+the [setup guide](https://github.com/danieljnchen/pl8-docs/blob/main/user_docs/setup.md)
 to deploy it.
 
 ## Repositories
 
 | Repo | What it is |
 | --- | --- |
-| [pl8-docs](https://github.com/dchenstealth/pl8-docs) | User docs and architecture docs |
-| [pl8-services](https://github.com/dchenstealth/pl8-services) | OpenTofu infrastructure and Lambda code you deploy |
-| [pl8-cli](https://github.com/dchenstealth/pl8-cli) | The `pl8` command line ([PyPI](https://pypi.org/project/pl8-cli/)) |
-| [pl8-base](https://github.com/dchenstealth/pl8-base) | This repo: Python data layer and source of truth for the data model ([PyPI](https://pypi.org/project/pl8-base/)) |
+| [pl8-docs](https://github.com/danieljnchen/pl8-docs) | User docs and architecture docs |
+| [pl8-services](https://github.com/danieljnchen/pl8-services) | OpenTofu infrastructure and Lambda code you deploy |
+| [pl8-cli](https://github.com/danieljnchen/pl8-cli) | The `pl8` command line ([PyPI](https://pypi.org/project/pl8-cli/)) |
+| [pl8-base](https://github.com/danieljnchen/pl8-base) | This repo: Python data layer and source of truth for the data model ([PyPI](https://pypi.org/project/pl8-base/)) |
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/dchenstealth/pl8-base/blob/main/CONTRIBUTING.md).
+See [CONTRIBUTING.md](https://github.com/danieljnchen/pl8-base/blob/main/CONTRIBUTING.md).
 
 ## License
 
-[MIT](https://github.com/dchenstealth/pl8-base/blob/main/LICENSE)
+[MIT](https://github.com/danieljnchen/pl8-base/blob/main/LICENSE)
